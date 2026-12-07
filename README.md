@@ -8,7 +8,7 @@ MCP Deployment Lab is an open-source control plane and experimentation project f
 
 Agent intent is not authority to change infrastructure. A successful tool invocation is also not evidence of a successful real-world deployment. This project explores the boundaries between planning, explicit approval, constrained authority, observation, uncertainty, and auditability.
 
-The current implementation is experimental and intended for sandbox infrastructure.
+The current implementation is intended for sandbox infrastructure.
 
 ## Design principles
 
@@ -137,7 +137,7 @@ export PIPEOPS_ALLOWED_ENVIRONMENT_ID='sandbox-environment-id'
 export PIPEOPS_ALLOWED_SERVER_ID='sandbox-server-id'
 ```
 
-The allowlist is checked both when a plan is approved and immediately before execution. Do not use production credentials or production targets with this experimental project.
+The allowlist is checked both when a plan is approved and immediately before execution. Do not use production credentials or production targets with this project yet.
 
 ## Safety model and limitations
 
@@ -146,7 +146,7 @@ The allowlist is checked both when a plan is approved and immediately before exe
 - Recovery is proposal-only: it never changes configuration, restarts, redeploys, or deletes resources.
 - `UNKNOWN` is not failure or success. The controller does not blindly retry after an uncertain mutation.
 - PipeOps is the only provider currently implemented.
-- Health classification is experimental and not production-grade.
+- Health classification is not production-grade yet.
 - MCP Tasks is not implemented; deployment handles are application-level state.
 - `UNKNOWN` has no automated reconciliation workflow.
 - Remote authentication is shared bearer authentication, not OAuth.
